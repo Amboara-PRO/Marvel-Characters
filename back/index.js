@@ -30,7 +30,7 @@ app.post("/characters", (req, res) => {
   const { name, realName, universe } = req.body;
 
   if (!name || !realName || !universe) {
-    return res.status(400).json({ error: "Tous les champs sont requis" });
+    return res.status(400).json({ error: "Required" });
   }
 
   const newId =
@@ -51,7 +51,7 @@ app.put("/characters/:id", (req, res) => {
   const { name, realName, universe } = req.body;
 
   const index = data.characters.findIndex((c) => c.id === id);
-  if (index === -1) return res.status(404).json({ error: "Personnage non trouvé" });
+  if (index === -1) return res.status(404).json({ error: "Not found" });
 
   data.characters[index] = { id, name, realName, universe };
   writeData(data);
@@ -66,7 +66,7 @@ app.delete("/characters/:id", (req, res) => {
   data.characters = data.characters.filter((c) => c.id !== id);
   writeData(data);
 
-  res.json({ message: "Personnage supprimé" });
+  res.json({ message: "Deleted" });
 });
 
 app.listen(PORT, () => {
