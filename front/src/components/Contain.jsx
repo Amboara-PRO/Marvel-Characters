@@ -9,7 +9,7 @@ export default function Contain() {
     fetch("http://localhost:3000/characters")
       .then((res) => res.json())
       .then((data) => setCharacters(data))
-      .catch((err) => console.error("Erreur chargement:", err));
+      .catch((err) => console.error("Error:", err));
   }, []);
 
   const handleChange = (e) => {
@@ -48,6 +48,11 @@ export default function Contain() {
   };
 
   const handleDelete = (id) => {
+    const confirmDelete = window.confirm(
+      "Do you really want to delete this character ?"
+    );
+    if (!confirmDelete) return;
+
     fetch(`http://localhost:3000/characters/${id}`, {
       method: "DELETE",
     }).then(() => setCharacters(characters.filter((c) => c.id !== id)));
